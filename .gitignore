@@ -1,0 +1,6 @@
+# Redactor is Imperavi's licensed product: never commit any part of it
+redactor*.js
+redactor*.css
+*.zip
+.env
+node_modules/

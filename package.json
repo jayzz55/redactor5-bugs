@@ -1,0 +1,15 @@
+{
+  "name": "redactor5-bugs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "capture": "node capture/capture.mjs",
+    "capture:demo": "node capture/demo.mjs",
+    "readme": "node scripts/readme.mjs",
+    "test": "node --test test/site.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.1"
+  }
+}
