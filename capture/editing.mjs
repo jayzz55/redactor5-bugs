@@ -25,7 +25,7 @@ export async function clickText(page, content, text, options = HELD) {
 }
 
 // Is the image menu actually shown? It can exist while fully transparent and ignoring the mouse.
-const menuState = (page) => page.evaluate(() => {
+export const menuState = (page) => page.evaluate(() => {
   const button = [...document.querySelectorAll('.rx-button-context[data-name=outset]')].at(-1);
   const selection = getSelection();
   const caret = selection.anchorNode;

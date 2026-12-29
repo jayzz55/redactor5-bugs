@@ -91,7 +91,7 @@ export const bugs = [
   {
     id: 'amp-entity', group: 'changed',
     title: 'Written-out codes turn into symbols',
-    loses: 'Text that shows a code such as &amp;copy; turns into the symbol itself.',
+    loses: 'Text that shows a code such as &copy; turns into the symbol itself.',
     check: ['amp-entity'], shots: ['amp-entity'],
     dev: found('Every &amp; is replaced with &, once when loading from a textarea and again when writing the output.', ['encoder.encodeCode, line 5057 (textarea input)', 'decodeOutputEntities, line 5093'], 'Remove both blanket replacements.'),
   },
@@ -115,7 +115,7 @@ export const bugs = [
     title: 'Opening and closing the HTML view adds spaces around a comment',
     loses: 'Nothing is removed, but visible spaces appear in a word that the writer never touched.',
     check: ['comment'], toggle: true, shots: ['toggle-comment'],
-    steps: ['Load the sample below (loading alone leaves it unchanged).', 'Press the HTML button.', 'Press it again without editing.'],
+    steps: ['Load the sample below (loading alone leaves it unchanged).', 'Press the HTML button.', 'Press it again without editing.', "Read app.getContent('html', { tidy: false })."],
     expected: 'The content is unchanged.',
     noDemo: 'The demo’s HTML view reformats its content, so this cannot be told apart there.',
     dev: found('The HTML view shows indented HTML, and closing it parses that text again, indentation included.', ['source view show, line 38654', 'source view hide, line 38705'], 'Parse the textarea only if it was edited.'),
@@ -145,6 +145,7 @@ export const bugs = [
     note: 'The image is outlined, but its menu stays invisible and the text cursor is in the text above.',
     demoNote: 'On the demo, clicking three times still shows no menu when there is text above (3 of 3 tries). With nothing above, the demo needed a second click (3 of 3 tries); clean 5.1.3 shows the menu on the first.',
     related: 'image-text',
+    holdTimes: true,
     dev: guess('Clicking a non-editable image does not move the text cursor, so the editor keeps treating the text block as current. This may share its cause with the typing bug.', ['the image menu acts on app.block.get(), in _applyImageClass, line 29667'], ''),
   },
   {
@@ -156,7 +157,7 @@ export const bugs = [
     steps: ['Turn on the imageResize plugin and load the sample below.', 'Click the image.', 'Read the HTML.'],
     expected: 'No handle in the output.',
     noDemo: 'The demo does not load the imageResize plugin.',
-    dev: found('The cleanup pattern only matches the handle when whitespace comes before it, and compact output has none.', ['plugins/image-resize/image-resize.js, line 37'], 'Make the leading whitespace optional.'),
+    dev: found('The cleanup pattern needs whitespace before the handle, and there is none when it runs.', ['plugins/image-resize/image-resize.js, line 37'], 'Make the leading whitespace optional.'),
   },
 ];
 

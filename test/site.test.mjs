@@ -57,6 +57,11 @@ test('every entry has input, output, steps and versions', () => {
   }
 });
 
+test('the click-length claim matches the recording', () => {
+  const { runs, results } = clean.holdTimes;
+  assert.deepEqual(results.map((r) => [r.holdMs, r.menuShown]), [[0, runs], [5, runs], [20, 0], [90, 0]]);
+});
+
 test('clean 5.1.3 results fail every automated check, and the comparisons pass', async () => {
   const page = await open('run.html');
   const results = await page.evaluate(async () => {

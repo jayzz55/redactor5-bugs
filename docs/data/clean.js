@@ -399,8 +399,14 @@ export default {
       "opacity": 1,
       "pointerEvents": "auto",
       "output": "<p class=\"outset-left\">Text</p><figure><img src=\"/a.png\" width=\"240\" height=\"160\"></figure>",
-      "times": 5,
-      "runs": 5
+      "times": 4,
+      "runs": 5,
+      "otherResults": [
+        {
+          "failed": "locator.click: Timeout 30000ms exceeded.",
+          "times": 1
+        }
+      ]
     },
     "image-menu-tap-wrap": {
       "sample": "image-menu-after-text",
@@ -447,5 +453,27 @@ export default {
       "onLoad": "<p>one <b>two</b> three</p>",
       "output": "<p>one <b>two</b> three</p>"
     }
+  },
+  "holdTimes": {
+    "sample": "image-menu-after-text",
+    "runs": 8,
+    "results": [
+      {
+        "holdMs": 0,
+        "menuShown": 8
+      },
+      {
+        "holdMs": 5,
+        "menuShown": 8
+      },
+      {
+        "holdMs": 20,
+        "menuShown": 0
+      },
+      {
+        "holdMs": 90,
+        "menuShown": 0
+      }
+    ]
   }
 };

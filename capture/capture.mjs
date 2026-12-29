@@ -3,7 +3,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { release } from 'node:os';
 import { edit, load } from '../docs/data/cases.js';
 import { bugs } from '../docs/data/bugs.js';
-import { actions, clickText } from './editing.mjs';
+import { actions, clickText, menuState } from './editing.mjs';
 import { openHarness } from './harness.mjs';
 
 const RUNS = 5;
@@ -95,8 +95,23 @@ for (const [id, sample] of [['toggle-comment', 'comment'], ['toggle-inline', nul
   await page.close();
 }
 
+// How long must the button be held for the image menu to stay away? One page at a time: parallel runs are less steady.
+const holdTimes = { sample: 'image-menu-after-text', runs: 8, results: [] };
+for (const holdMs of [0, 5, 20, 90]) {
+  let menuShown = 0;
+  for (let run = 0; run < holdTimes.runs; run++) {
+    const page = await h.start(edit[holdTimes.sample]);
+    await page.locator('.rx-content img').click({ delay: holdMs });
+    await page.waitForTimeout(700);
+    if ((await menuState(page)).menuShown) menuShown++;
+    await page.close();
+  }
+  holdTimes.results.push({ holdMs, menuShown });
+}
+console.log('hold times', JSON.stringify(holdTimes.results));
+
 const meta = { redactor: h.version, browser: `Chrome ${h.browser.version()}`, os: `macOS (Darwin ${release()})`, date: new Date().toLocaleDateString('en-CA') };
-writeFileSync('docs/data/clean.js', `// Written by npm run capture. Do not edit.\nexport default ${JSON.stringify({ meta, load: loaded, edit: edited }, null, 2)};\n`);
+writeFileSync('docs/data/clean.js', `// Written by npm run capture. Do not edit.\nexport default ${JSON.stringify({ meta, load: loaded, edit: edited, holdTimes }, null, 2)};\n`);
 await h.browser.close();
 console.log(meta);
 for (const [id, r] of Object.entries(edited)) console.log(id, JSON.stringify(r));

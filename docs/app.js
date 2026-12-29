@@ -21,8 +21,8 @@ const labels = {
   'image-menu-after-text': 'Normal click, one paragraph above',
   'image-menu-after-three': 'Normal click, three paragraphs above',
   'image-menu-alone': 'For comparison: nothing above the image',
-  'image-menu-tap-outset': 'Very short click (tap), then “Outset left”: the paragraph above is styled',
-  'image-menu-tap-wrap': 'Very short click (tap), then “Wrap left”',
+  'image-menu-tap-outset': 'Scripted click of under about 5 ms, then “Outset left”: the paragraph above is styled',
+  'image-menu-tap-wrap': 'Scripted click of under about 5 ms, then “Wrap left”',
   'resize': 'With the imageResize plugin',
   'embed-size': 'Pasting iframe code into the embed dialog',
 };
@@ -140,6 +140,15 @@ function demoSection(bug) {
   return section;
 }
 
+// Built from the recording, so the numbers cannot drift from what was measured.
+function holdSentence() {
+  const { runs, results } = clean.holdTimes;
+  const list = (rows) => rows.map((r) => r.holdMs).join(' or ');
+  const shown = results.filter((r) => r.menuShown === runs);
+  const hidden = results.filter((r) => r.menuShown === 0);
+  return `How long the mouse button is held matters: held ${list(shown)} ms, the menu appeared in ${runs} of ${runs} tries; held ${list(hidden)} ms, in 0 of ${runs}. A real mouse click is normally held longer than that.`;
+}
+
 function testedOn(bug) {
   return el('p', { class: 'tested' },
     el('span', { class: 'badge' }, `${clean.meta.redactor} clean: reproduced`), ' ',
@@ -158,10 +167,11 @@ function entry(bug) {
   article.append(el('ol', {}, ...(bug.steps ?? [
     'Put the input in a <textarea id="entry">.',
     'Start Redactor(\'#entry\') with no options or plugins.',
-    'Read app.getContent(\'html\').',
+    'Read app.getContent(\'html\', { tidy: false }).',
   ]).map((s) => el('li', {}, s))));
   article.append(el('p', {}, el('strong', {}, 'Expected: '), bug.expected ?? 'The content is the same as the input.'));
   if (bug.note) article.append(el('p', {}, bug.note));
+  if (bug.holdTimes) article.append(el('p', {}, holdSentence()));
   if (bug.related) {
     const other = bugs.find((b) => b.id === bug.related);
     article.append(el('p', {}, 'Related (our guess is a shared cause: the current block ends up on something other than the image): ', el('a', { href: `#bug-${number(other)}` }, `${number(other)}. ${other.title}`)));
