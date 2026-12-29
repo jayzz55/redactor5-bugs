@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Redactor 5: bug report</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the list</a>
+<header>
+  <h1>Redactor 5: bug report</h1>
+  <p>Things we found while loading, editing and saving HTML with Redactor, written up so they are quick to check. We hope it helps.</p>
+  <p class="meta" id="tested"></p>
+  <ul>
+    <li><strong>Read it:</strong> each entry has the input, the recorded result and a screenshot.</li>
+    <li><strong>Try it</strong> on <a href="https://imperavi.com/redactor/">Imperavi’s demo</a> with the Copy buttons.</li>
+    <li><strong><a href="run.html">Run it on your own copy</a></strong>, for example to check a fixed build.</li>
+  </ul>
+  <section class="callout">
+    <h2>One thing worth knowing</h2>
+    <p>Opening an article is safe: the textarea keeps the original HTML. After the first edit <em>anywhere</em> in the article, the changes below are written to the textarea and saved.</p>
+    <div id="proof"></div>
+  </section>
+  <p class="meta">Independent report, not affiliated with Imperavi. Redactor is their product and is not included here.</p>
+</header>
+<main>
+  <nav id="list" aria-label="All entries"></nav>
+  <div id="bugs"></div>
+  <div id="questions"></div>
+</main>
+<noscript><p>This page needs JavaScript to show the report.</p></noscript>
+</body>
+</html>

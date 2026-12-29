@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Run the checks on your copy of Redactor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="run.js"></script>
+</head>
+<body>
+<p><a href="index.html">← Back to the report</a></p>
+<h1>Run the checks on your own copy</h1>
+<section class="callout">
+  <p><strong>Your file never leaves your computer.</strong> It is read by your browser and run in a sandboxed frame on this page, where network requests are blocked. Nothing is uploaded or stored.</p>
+</section>
+<p><label>Your <code>redactor.min.js</code> (required)<br><input type="file" id="js" accept=".js"></label></p>
+<p><label>Your <code>redactor.min.css</code> (optional)<br><input type="file" id="css" accept=".css"></label></p>
+<p><button type="button" id="run" disabled>Run the checks</button></p>
+<p id="status" role="status"></p>
+<p class="meta">A check passes when the words, media and attributes survive and nothing unwanted is added. Formatting differences are fine. Editing bugs need a person, so they are listed at the end.</p>
+<div id="results"></div>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</body>
+</html>
